@@ -63,24 +63,24 @@ Os dois se ligam pela chave `CO_ENTIDADE` (código da escola).
 
 ## Organização do repositório
 
-Um arquivo por exigência do enunciado, numerado na ordem em que roda. Cada etapa lê o que a anterior gravou e gera as próprias tabelas e gráficos.
+Um arquivo por exigência do enunciado, numerado na ordem em que roda. Cada etapa lê o que a anterior gravou; cada gráfico sai com uma tabela de mesmo nome com os números que ele mostra.
 
 ```
 ├── executar_tudo.py            roda tudo na ordem e confere os números com o relatório
 ├── requirements.txt            bibliotecas e versões
 ├── src/
 │   ├── config.py               parâmetros, variáveis do índice, funções comuns e estilo dos gráficos
-│   ├── 01_obtencao.py          download (HTTP), conferência do MD5, CSV → Parquet, medição do volume
+│   ├── 01_obtencao.py          extração do .zip, conferência do MD5, CSV → Parquet, medição do volume
 │   ├── 02_tratamento.py        diagnóstico em SQL, limpeza, sentinelas, itens derivados, IIE, junção das 2 bases
-│   ├── 03_exploratoria.py      descritivas, IIE por grupo e por UF  → G01 a G04
+│   ├── 03_exploratoria.py      qualidade, itens, distribuição do IIE e IIE por UF → G01 a G04
 │   ├── 04_normalizacao.py      escalas, forma e teste de invariância → G05
 │   └── 05_estatistica.py       hipóteses H1–H4, tamanho de efeito, regressão → G06 a G09
 ├── dados/
-│   ├── brutos/                 .zip do INEP e CSV extraídos (não versionados — baixados pela etapa 01)
+│   ├── brutos/                 .zip oficial do INEP (32 MB, versionado); CSV extraídos em extraidos/ (não versionados)
 │   ├── interim/                CSV convertidos para Parquet, sem limpeza (não versionados)
 │   └── processados/            log_limpeza.json (a base tratada escolas_ativas_2024.parquet é gerada pela etapa 02, não versionada)
 ├── resultados/
-│   ├── tabelas/                todas as tabelas em CSV
+│   ├── tabelas/                g01 a g09 em CSV — uma tabela por gráfico
 │   └── graficos/               G01 a G09 em PNG
 └── docs/
     └── dicionario_dados.md     descrição de cada coluna da base tratada
@@ -93,7 +93,7 @@ Requer **Python 3.12 ou superior** (testado no 3.13).
 ```bash
 pip install -r requirements.txt
 
-python executar_tudo.py                     # completo: baixa ~32 MB do INEP e roda as 5 etapas (~30 s depois do download)
+python executar_tudo.py                     # completo: as 5 etapas a partir do .zip do INEP (~30 s)
 python executar_tudo.py --somente-analises  # depois de uma execução completa: refaz só as etapas 03 a 05 (~5 s)
 ```
 
@@ -101,13 +101,11 @@ Cada etapa também roda sozinha, na ordem: `python -m src.01_obtencao`, `python 
 
 No final, `executar_tudo.py` compara os números da execução com os publicados no relatório e avisa se algum for diferente.
 
-### Como obter os dados (base grande, fora do Git)
+### Como obter os dados
 
-O `.zip` do INEP não vai para o GitHub. A etapa 01 baixa sozinha pelo link oficial. Se o site recusar a conexão:
+O `.zip` oficial do INEP (32 MB) já está no repositório, em `dados/brutos/microdados_censo_escolar_2024.zip`, e a etapa 01 confere o MD5 do CSV principal com o publicado pelo INEP. Os CSV extraídos (212 MB) não vão para o Git, porque passam do limite de 100 MB por arquivo do GitHub; eles são gerados a partir do `.zip` na execução.
 
-1. baixe manualmente o arquivo do link acima;
-2. coloque-o em `dados/brutos/microdados_censo_escolar_2024.zip`;
-3. rode `python executar_tudo.py` (o download é pulado e o MD5 é conferido do mesmo jeito).
+Se o `.zip` não estiver na pasta, baixe-o pelo link oficial acima e salve-o com esse mesmo nome. O site do INEP costuma recusar conexões de fora do Brasil (GitHub Codespaces, Google Colab); nesse caso, baixe pelo navegador e envie o arquivo para a pasta.
 
 ## Ambiente e ferramentas
 
@@ -127,7 +125,7 @@ Tudo o que é removido ou alterado fica registrado em `dados/processados/log_lim
 
 | Problema encontrado | Tamanho | Decisão |
 |---|---:|---|
-| Células vazias na base principal | 23,25% | Diagnosticadas por coluna e por situação da escola |
+| Células vazias na base principal | 23,25% | Medidas nas 426 colunas e por situação da escola |
 | Escolas paralisadas/extintas (blocos inteiros vazios) | 34.480 | Removidas: não há o que medir |
 | Sentinela 88888 em colunas de quantidade (26 colunas na base) | 443 nas colunas usadas | Viram vazio antes de qualquer soma ou média |
 | Sentinela 9 em indicadores 0/1 (16 colunas na base) | 0 nas colunas usadas | Verificada e tratada por segurança |
@@ -147,12 +145,11 @@ Tudo o que é removido ou alterado fica registrado em `dados/processados/log_lim
 | G04 `g04_iie_por_uf.png` | 03 | IIE médio por UF |
 | G05 `g05_normalizacao.png` | 04 | Assimetria e invariância dos testes por postos |
 | G06 `g06_urbana_rural_itens.png` | 05 | Diferença urbana x rural item a item |
-| G07 `g07_iie_rede_localizacao.png` | 05 | IIE por rede e localização (H1 e H2) |
+| G07 `g07_iie_rede_localizacao.png` | 05 | IIE por rede e localização (H1) |
 | G08 `g08_iie_oferta_tecnica.png` | 05 | IIE com e sem curso técnico, por rede (H4) |
-| G09 `g09_tamanho_efeito.png` | 05 | Tamanho de efeito de cada fator e ΔR² da regressão |
-| `iie_por_grupo.csv`, `iie_por_uf.csv`, `itens_por_*.csv` | 03 | Médias do índice e dos itens |
-| `normalizacao_*.csv` | 04 | Escalas, forma e teste de invariância |
-| `hipotese_h*.csv`, `tamanho_efeito_fatores.csv`, `regressao_*.csv`, `veredito_hipoteses.csv` | 05 | Testes, efeitos e veredito |
+| G09 `g09_tamanho_efeito.png` | 05 | Tamanho de efeito de cada fator, H2, H3 e regressão (ΔR²) |
+
+Cada gráfico tem em `resultados/tabelas/` uma tabela com o mesmo nome (`g01_qualidade_dados.csv` a `g09_tamanho_efeito.csv`) com todos os números que ele mostra e os testes estatísticos da hipótese correspondente: H1 em `g07`, H4 em `g08`, e H2, H3 e a regressão em `g09`. O volume dos arquivos e o diagnóstico completo da limpeza ficam em `dados/processados/log_limpeza.json`.
 
 ## Limitações
 
