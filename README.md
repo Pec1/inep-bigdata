@@ -78,7 +78,7 @@ Um arquivo por exigência do enunciado, numerado na ordem em que roda. Cada etap
 ├── dados/
 │   ├── brutos/                 .zip do INEP e CSV extraídos (não versionados — baixados pela etapa 01)
 │   ├── interim/                CSV convertidos para Parquet, sem limpeza (não versionados)
-│   └── processados/            escolas_ativas_2024.parquet (base tratada) e log_limpeza.json
+│   └── processados/            log_limpeza.json (a base tratada escolas_ativas_2024.parquet é gerada pela etapa 02, não versionada)
 ├── resultados/
 │   ├── tabelas/                todas as tabelas em CSV
 │   └── graficos/               G01 a G09 em PNG
@@ -94,7 +94,7 @@ Requer **Python 3.12 ou superior** (testado no 3.13).
 pip install -r requirements.txt
 
 python executar_tudo.py                     # completo: baixa ~32 MB do INEP e roda as 5 etapas (~30 s depois do download)
-python executar_tudo.py --somente-analises  # usa a base tratada que já vem no repositório (etapas 03 a 05, ~10 s)
+python executar_tudo.py --somente-analises  # depois de uma execução completa: refaz só as etapas 03 a 05 (~5 s)
 ```
 
 Cada etapa também roda sozinha, na ordem: `python -m src.01_obtencao`, `python -m src.02_tratamento`, `python -m src.03_exploratoria`, `python -m src.04_normalizacao`, `python -m src.05_estatistica`.

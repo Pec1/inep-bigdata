@@ -2,8 +2,8 @@
 executar_tudo.py — roda o projeto inteiro, na ordem, com um só comando.
 
     python executar_tudo.py                    # do download até os gráficos
-    python executar_tudo.py --somente-analises # pula 01 e 02 e usa a base tratada
-                                               # que já vem no repositório (dados/processados/)
+    python executar_tudo.py --somente-analises # pula 01 e 02 e usa a base tratada gerada
+                                               # numa execução completa anterior (dados/processados/)
 
 Ao final, confere os números desta execução com os publicados no relatório
 (config.REFERENCIA_RELATORIO e config.REFERENCIA_RESULTADOS). Se algum não
