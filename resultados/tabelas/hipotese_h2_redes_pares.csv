@@ -1,7 +1,0 @@
-grupo_a,grupo_b,n_a,n_b,media_a,media_b,mediana_a,mediana_b,diferenca_medias,U,p_valor,r_rank_biserial,efeito,p_bonferroni
-Municipal,Estadual,107581,29558,59.57,79.18,60.0,86.67,-19.62,696137230.0,0.0,-0.562,grande,0.0
-Municipal,Federal,107581,708,59.57,94.65,60.0,100.0,-35.08,3401868.5,0.0,-0.911,grande,0.0
-Municipal,Privada,107581,43218,59.57,73.17,60.0,71.67,-13.6,1430246501.0,0.0,-0.385,médio,0.0
-Estadual,Federal,29558,708,79.18,94.65,86.67,100.0,-15.46,4185876.0,1.02e-166,-0.6,grande,6.12e-166
-Estadual,Privada,29558,43218,79.18,73.17,86.67,71.67,6.02,826889412.0,0.0,0.295,pequeno,0.0
-Federal,Privada,708,43218,94.65,73.17,100.0,71.67,21.48,27362824.0,2.77e-286,0.789,grande,1.66e-285
