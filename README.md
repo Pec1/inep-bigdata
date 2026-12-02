@@ -8,6 +8,8 @@ Trabalho da **AV3 de Análises de Negócios com Uso de Big Data** (UNIJORGE).
 
 ---
 
+rm -rf resultados/tabelas/* resultados/graficos/* dados/interim dados/brutos/extraidos dados/processados/*.parquet dados/processados/log_limpeza.json
+
 ## Objetivo
 
 Atuamos como uma equipe de dados de apoio à gestão educacional. A pergunta é:

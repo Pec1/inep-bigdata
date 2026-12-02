@@ -1,0 +1,6 @@
+rede,grupo_a,grupo_b,n_a,n_b,media_a,media_b,p_valor,r_rank_biserial,efeito
+Todas,Com curso técnico,Sem curso técnico,10199,170866,85.85,64.98,0.0,0.618,grande
+Municipal,Com curso técnico,Sem curso técnico,172,107409,69.55,59.55,1.59e-08,0.249,pequeno
+Estadual,Com curso técnico,Sem curso técnico,6259,23299,87.51,76.94,0.0,0.331,médio
+Federal,Com curso técnico,Sem curso técnico,649,59,95.09,89.8,0.0817,0.124,pequeno
+Privada,Com curso técnico,Sem curso técnico,3119,40099,81.5,72.52,7.13e-288,0.388,médio

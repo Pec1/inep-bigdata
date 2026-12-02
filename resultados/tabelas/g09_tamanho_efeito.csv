@@ -1,0 +1,34 @@
+parte,item,medida,valor,p_valor,efeito,detalhe
+cada fator sozinho (Kruskal-Wallis),Localização,epsilon2,0.252,,,
+cada fator sozinho (Kruskal-Wallis),UF,epsilon2,0.222,,,
+cada fator sozinho (Kruskal-Wallis),Região,epsilon2,0.182,,,
+cada fator sozinho (Kruskal-Wallis),Rede,epsilon2,0.173,,,
+cada fator sozinho (Kruskal-Wallis),Oferta técnica,epsilon2,0.061,,,
+H2: pares de redes (Mann-Whitney),Municipal x Estadual,r_rank_biserial,-0.562,0.0,grande,médias 59.57 x 79.18
+H2: pares de redes (Mann-Whitney),Municipal x Federal,r_rank_biserial,-0.911,0.0,grande,médias 59.57 x 94.65
+H2: pares de redes (Mann-Whitney),Municipal x Privada,r_rank_biserial,-0.385,0.0,médio,médias 59.57 x 73.17
+H2: pares de redes (Mann-Whitney),Estadual x Federal,r_rank_biserial,-0.6,6.12e-166,grande,médias 79.18 x 94.65
+H2: pares de redes (Mann-Whitney),Estadual x Privada,r_rank_biserial,0.295,0.0,pequeno,médias 79.18 x 73.17
+H2: pares de redes (Mann-Whitney),Federal x Privada,r_rank_biserial,0.789,1.66e-285,grande,médias 94.65 x 73.17
+H3: Norte+Nordeste x demais (Mann-Whitney),Norte+Nordeste x demais,r_rank_biserial,-0.471,0.0,médio,médias 56.43 x 74.33
+H3: internet para alunos x região (qui-quadrado),região,v_cramer,0.191,0.0,pequeno,
+H3: % de escolas com internet para alunos,Centro-Oeste,pct,50.24,,,
+H3: % de escolas com internet para alunos,Nordeste,pct,35.85,,,
+H3: % de escolas com internet para alunos,Norte,pct,22.86,,,
+H3: % de escolas com internet para alunos,Sudeste,pct,47.48,,,
+H3: % de escolas com internet para alunos,Sul,pct,52.69,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",Intercepto,pontos de IIE,65.69,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",LOCALIZACAO_Urbana,pontos de IIE,17.76,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",NO_REGIAO_Nordeste,pontos de IIE,-5.87,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",NO_REGIAO_Norte,pontos de IIE,-16.37,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",NO_REGIAO_Sudeste,pontos de IIE,0.77,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",NO_REGIAO_Sul,pontos de IIE,2.59,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",REDE_Federal,pontos de IIE,10.05,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",REDE_Municipal,pontos de IIE,-12.15,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",REDE_Privada,pontos de IIE,-9.02,,,
+"regressão: coeficiente (referência: rural, estadual, Centro-Oeste, sem curso técnico)",OFERTA_TECNICA_1,pontos de IIE,7.29,,,
+regressão: peso próprio de cada fator,Localização,delta_R2,0.1083,,,
+regressão: peso próprio de cada fator,Região,delta_R2,0.0669,,,
+regressão: peso próprio de cada fator,Rede,delta_R2,0.0385,,,
+regressão: peso próprio de cada fator,Oferta técnica,delta_R2,0.0054,,,
+regressão: peso próprio de cada fator,Modelo completo,R2,0.4369,,,

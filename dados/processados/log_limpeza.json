@@ -1,0 +1,73 @@
+{
+  "obtencao": {
+    "data_execucao_utc": "2026-12-02T19:25:09+00:00",
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip",
+    "data_acesso": "01/12/2026",
+    "md5": "04d691fe6d8d744de65f21ed65068ad6",
+    "tamanho_zip_mb": 32.26,
+    "volume": [
+      {
+        "arquivo": "microdados_ed_basica_2024.csv",
+        "linhas": 215545,
+        "colunas": 426,
+        "tamanho_csv_mb": 207.83,
+        "tamanho_parquet_mb": 28.83
+      },
+      {
+        "arquivo": "suplemento_cursos_tecnicos_2024.csv",
+        "linhas": 27516,
+        "colunas": 29,
+        "tamanho_csv_mb": 4.5,
+        "tamanho_parquet_mb": 0.4
+      }
+    ]
+  },
+  "principal": {
+    "linhas_iniciais": 215545,
+    "colunas_iniciais": 426,
+    "pct_nulos_global": 23.25,
+    "colunas_mais_de_50pct_nulas": 43,
+    "duplicados_co_entidade": 0,
+    "colunas_qt_com_88888": 26,
+    "colunas_in_com_9": 16,
+    "situacao_funcionamento": [
+      {
+        "situacao": "Em atividade",
+        "escolas": 181065,
+        "pct_colunas_nulas": 9.91
+      },
+      {
+        "situacao": "Paralisada",
+        "escolas": 31321,
+        "pct_colunas_nulas": 93.3
+      },
+      {
+        "situacao": "Extinta (no ano)",
+        "escolas": 3159,
+        "pct_colunas_nulas": 93.22
+      }
+    ],
+    "escolas_inativas_removidas": 34480,
+    "escolas_ativas": 181065,
+    "sentinelas_9_nas_colunas_usadas": 0,
+    "sentinelas_88888_tratadas": 443,
+    "datas_invalidas_ou_vazias": 0,
+    "datas_termino_antes_do_inicio": 0,
+    "banda_larga_vazia_sem_internet": 14294,
+    "ativas_sem_matricula_informada": 1779,
+    "matricula_sem_docente_informado": 289,
+    "equip_por_aluno_implausivel": 65,
+    "itens_vazios_restantes": {
+      "EQUIP_ALUNOS": 394
+    },
+    "linhas_finais": 181065,
+    "colunas_finais": 49
+  },
+  "suplemento": {
+    "linhas_iniciais": 27516,
+    "colunas_iniciais": 29,
+    "duplicados_escola_curso": 0,
+    "escolas_com_oferta_tecnica": 10199,
+    "escolas_do_suplemento_fora_das_ativas": 0
+  }
+}

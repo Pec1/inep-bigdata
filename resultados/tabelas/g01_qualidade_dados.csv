@@ -1,0 +1,10 @@
+descricao,registros,pct_colunas_nulas,parte
+Em atividade,181065,9.91,situação das escolas
+Paralisada,31321,93.3,situação das escolas
+Extinta (no ano),3159,93.22,situação das escolas
+Mais de 2 equipamentos por aluno (→ vazio),65,,problema tratado
+Matrícula sem docente informado,289,,problema tratado
+Código-sentinela 88888 em equipamentos (→ vazio),443,,problema tratado
+Escola ativa sem matrícula informada,1779,,problema tratado
+Banda larga vazia em escola sem internet (→ 0),14294,,problema tratado
+Escolas paralisadas/extintas (removidas),34480,,problema tratado
