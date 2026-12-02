@@ -5,4 +5,4 @@ dados/interim/
 dados/processados/*.parquet
 *.part
 __pycache__/
-.venv/
+.venv/node_modules/
