@@ -17,7 +17,7 @@ import seaborn as sns  # noqa: E402
 # o suplemento de cursos técnicos (1 linha por escola × curso) e o MD5 oficial.
 ANO = 2024
 URL_CENSO = "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip"
-DATA_ACESSO = "01/12/2026"
+DATA_ACESSO = "01/11/2026"
 CSV_PRINCIPAL = "microdados_ed_basica_2024.csv"
 CSV_SUPLEMENTO = "suplemento_cursos_tecnicos_2024.csv"
 ARQ_MD5 = "md5_microdados_ed_basica_2024.txt"
