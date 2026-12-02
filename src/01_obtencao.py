@@ -3,13 +3,14 @@ ETAPA 01 — OBTENÇÃO E IMPORTAÇÃO DOS DADOS
 (enunciado: "obtenção e importação da base, com identificação da origem";
  "priorizem arquivos no formato .parquet")
 
-Entrada: link oficial do INEP (config.URL_CENSO).
-Saída:   dados/brutos/microdados_censo_escolar_2024.zip, os dois CSV extraídos,
-         os mesmos dados em Parquet (dados/interim/) e
+Entrada: dados/brutos/microdados_censo_escolar_2024.zip — o arquivo oficial do
+         INEP, versionado no repositório (32 MB).
+         Origem: config.URL_CENSO (acesso em config.DATA_ACESSO).
+Saída:   os dois CSV extraídos, os mesmos dados em Parquet (dados/interim/) e
          resultados/tabelas/volume_dados.csv.
 
 O que faz:
-  1. baixa o .zip oficial por HTTP (pula se já existir em dados/brutos/);
+  1. confere se o .zip oficial está em dados/brutos/;
   2. extrai os dois CSV da base e confere o MD5 do principal com o que o
      próprio INEP publica dentro do .zip (garante que o arquivo não veio
      corrompido nem alterado);
@@ -23,8 +24,7 @@ Parquet sem carregar a tabela inteira na memória RAM.
 Rodar só esta etapa:  python -m src.01_obtencao
 """
 import hashlib
-import shutil
-import urllib.request
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,27 +35,20 @@ from src import config
 
 
 # ============================================================================
-# DOWNLOAD
-# Baixa em "streaming": a resposta é copiada para o disco em blocos de 16 MB.
-# O arquivo é gravado primeiro como ".part" e só ganha o nome definitivo no
-# final — se a conexão cair no meio, não sobra um .zip incompleto que seria
-# reaproveitado na próxima execução. Se o site do INEP recusar a conexão,
-# basta baixar o .zip pelo navegador e colocá-lo em dados/brutos/.
+# ARQUIVO DE ORIGEM
+# O .zip oficial do INEP fica versionado em dados/brutos/. Se ele não estiver
+# lá (por exemplo, num clone feito sem ele), o pipeline para e explica onde
+# baixá-lo.
 # ============================================================================
-def baixar(url: str, destino: Path) -> None:
-    if destino.exists() and destino.stat().st_size > 0:
-        print(f"  [ok] {destino.name} já existe ({config.tamanho_mb(destino)} MB) — download pulado")
+def conferir_zip(caminho: Path) -> None:
+    if caminho.exists() and caminho.stat().st_size > 0:
+        print(f"  [ok] {caminho.name} encontrado ({config.tamanho_mb(caminho)} MB)")
         return
-    print(f"  [baixando] {url}")
-    requisicao = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (projeto academico)"})
-    temporario = destino.with_name(destino.name + ".part")
-    try:
-        with urllib.request.urlopen(requisicao) as resposta, open(temporario, "wb") as arquivo:
-            shutil.copyfileobj(resposta, arquivo, length=16 * 1024 * 1024)
-        temporario.replace(destino)
-    finally:
-        temporario.unlink(missing_ok=True)
-    print(f"  [ok] {destino.name}: {config.tamanho_mb(destino)} MB")
+    sys.exit(
+        f"\nArquivo não encontrado: {caminho.relative_to(config.RAIZ)}\n"
+        f"Baixe o .zip oficial do INEP em {config.URL_CENSO}\n"
+        "e salve-o nessa pasta com esse mesmo nome."
+    )
 
 
 # ============================================================================
@@ -102,7 +95,8 @@ def converter_e_medir(csv: Path, parquet: Path) -> dict:
 def executar() -> None:
     config.garantir_pastas()
     print("Etapa 01 — obtenção e importação dos dados")
-    baixar(config.URL_CENSO, config.ZIP_CENSO)
+    print(f"  origem: {config.URL_CENSO} (acesso em {config.DATA_ACESSO})")
+    conferir_zip(config.ZIP_CENSO)
     principal = config.extrair_do_zip(config.CSV_PRINCIPAL)
     suplemento = config.extrair_do_zip(config.CSV_SUPLEMENTO)
     md5 = conferir_md5(principal)
@@ -114,7 +108,8 @@ def executar() -> None:
     config.salvar_tabela(tabela, "volume_dados")
     print(tabela.to_string(index=False))
     config.registrar_log("obtencao", {"data_execucao_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                      "url": config.URL_CENSO, **md5, "volume": volumes})
+                                      "url": config.URL_CENSO, "data_acesso": config.DATA_ACESSO,
+                                      **md5, "volume": volumes})
 
 
 if __name__ == "__main__":
