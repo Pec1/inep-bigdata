@@ -1,0 +1,15 @@
+grupo,categoria,escolas,pct_escolas,BASICA_medio,PEDAGOGICA_medio,DIGITAL_medio,IIE_medio,IIE_mediana
+Brasil,Brasil,181065,100.0,91.19,37.58,69.68,66.15,65.0
+Localização,Rural,51303,28.33,74.18,17.58,52.06,47.94,50.0
+Localização,Urbana,129762,71.67,97.92,45.49,76.65,73.35,71.67
+Rede,Estadual,29558,16.32,93.95,61.12,82.47,79.18,86.67
+Rede,Federal,708,0.39,99.12,86.44,98.38,94.65,100.0
+Rede,Municipal,107581,59.42,87.39,28.29,63.03,59.57,60.0
+Rede,Privada,43218,23.87,98.65,43.81,77.03,73.17,71.67
+Região,Centro-Oeste,10634,5.87,94.82,45.63,78.86,73.11,73.33
+Região,Nordeste,60459,33.39,87.83,25.6,66.37,59.93,58.33
+Região,Norte,22275,12.3,71.96,24.54,44.23,46.91,46.67
+Região,Sudeste,61414,33.92,98.29,47.24,76.97,74.17,73.33
+Região,Sul,26283,14.52,97.17,50.37,78.12,75.22,73.33
+Oferta técnica,Sem curso técnico,170866,94.37,90.77,35.81,68.35,64.98,65.0
+Oferta técnica,Com curso técnico,10199,5.63,98.34,67.26,91.96,85.85,86.67

@@ -1,0 +1,76 @@
+{
+  "obtencao": {
+    "data_execucao_utc": "2026-12-01T17:33:23+00:00",
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip",
+    "md5_conferido": true,
+    "md5": "04d691fe6d8d744de65f21ed65068ad6",
+    "volume": [
+      {
+        "arquivo": "microdados_ed_basica_2024.csv",
+        "linhas": 215545,
+        "colunas": 426,
+        "tamanho_csv_mb": 207.83,
+        "tamanho_parquet_mb": 28.83
+      },
+      {
+        "arquivo": "suplemento_cursos_tecnicos_2024.csv",
+        "linhas": 27516,
+        "colunas": 29,
+        "tamanho_csv_mb": 4.5,
+        "tamanho_parquet_mb": 0.4
+      }
+    ]
+  },
+  "principal": {
+    "linhas_iniciais": 215545,
+    "colunas_iniciais": 426,
+    "pct_nulos_global": 23.25,
+    "colunas_mais_de_50pct_nulas": 43,
+    "duplicados_co_entidade": 0,
+    "colunas_qt_com_88888": 26,
+    "colunas_in_com_9": 16,
+    "situacao_funcionamento": {
+      "Em atividade": 181065,
+      "Paralisada": 31321,
+      "Extinta (no ano)": 3159
+    },
+    "escolas_inativas_removidas": 34480,
+    "escolas_ativas": 181065,
+    "colunas_mantidas": 34,
+    "sentinelas_9_nas_colunas_usadas": 0,
+    "datas_invalidas_ou_vazias": 0,
+    "datas_termino_antes_do_inicio": 0,
+    "sentinelas_88888_tratadas": 443,
+    "banda_larga_vazia_sem_internet_preenchida_0": 14294,
+    "ativas_sem_matricula_informada": 1779,
+    "matricula_sem_docente_informado": 289,
+    "equip_por_aluno_implausivel": 65,
+    "escolas_sem_iie": 0,
+    "itens_vazios_restantes": {
+      "EQUIP_ALUNOS": 394
+    },
+    "linhas_finais": 181065,
+    "colunas_finais": 49
+  },
+  "suplemento": {
+    "linhas_iniciais": 27516,
+    "colunas_iniciais": 29,
+    "duplicados_escola_curso": 0,
+    "matriculas_tecnicas_vazias_ou_negativas": 0,
+    "escolas_com_oferta_tecnica": 10199,
+    "escolas_do_suplemento_fora_das_ativas": 0
+  },
+  "normalizacao": {
+    "variaveis_nao_normais": 7,
+    "h_identico_nas_transformacoes": true,
+    "decisao": "não normalizar: IIE já em 0-100; testes por postos são invariantes a transformações monotônicas"
+  },
+  "estatistica": {
+    "veredito": {
+      "H1": "Confirmada (forte em municipal, estadual; pequena em privada; não vale em federal)",
+      "H2": "Confirmada",
+      "H3": "Confirmada para o IIE; associação pequena na internet para alunos",
+      "H4": "Parcialmente confirmada (efeito cai muito dentro de cada rede; não significativo na federal)"
+    }
+  }
+}

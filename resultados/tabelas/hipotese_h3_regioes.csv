@@ -1,0 +1,4 @@
+fator,variavel,grupos,n,H,p_valor,epsilon2,efeito,r_rank_biserial,media_a,media_b
+NO_REGIAO,IIE,5.0,181065,32949.94,0.0,0.182,grande,,,
+SG_UF,IIE,27.0,181065,40149.76,0.0,0.222,grande,,,
+Norte+Nordeste x demais (Mann-Whitney),IIE,,181065,,0.0,,médio,-0.471,56.43,74.33

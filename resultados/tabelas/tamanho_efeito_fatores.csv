@@ -1,0 +1,6 @@
+rotulo,fator,variavel,grupos,n,H,p_valor,epsilon2,efeito
+Localização,LOCALIZACAO,IIE,2,181065,45597.95,0.0,0.252,grande
+UF,SG_UF,IIE,27,181065,40149.76,0.0,0.222,grande
+Região,NO_REGIAO,IIE,5,181065,32949.94,0.0,0.182,grande
+Rede,REDE,IIE,4,181065,31270.33,0.0,0.173,grande
+Oferta técnica,OFERTA_TECNICA,IIE,2,181065,11048.66,0.0,0.061,médio
