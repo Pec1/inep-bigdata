@@ -1,8 +1,8 @@
 {
   "obtencao": {
-    "data_execucao_utc": "2026-12-02T19:25:09+00:00",
+    "data_execucao_utc": "2026-12-03T13:55:55+00:00",
     "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip",
-    "data_acesso": "01/12/2026",
+    "data_acesso": "01/11/2026",
     "md5": "04d691fe6d8d744de65f21ed65068ad6",
     "tamanho_zip_mb": 32.26,
     "volume": [

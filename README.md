@@ -2,13 +2,11 @@
 
 Trabalho da **AV3 de Análises de Negócios com Uso de Big Data** (UNIJORGE).
 
-**Integrantes:** Davi Ribeiro Claros · Gustavo Machado da Silva · Paulo Victor Lima · Thaís Bitencourt Portela
+**Integrantes:** Davi Ribeiro Claros · Gustavo Machado da Silva · Paulo Victor Lima
 
 **Vídeo de apresentação:** _[colar aqui o link do vídeo — acesso sem pedir permissão]_
 
 ---
-
-rm -rf resultados/tabelas/* resultados/graficos/* dados/interim dados/brutos/extraidos dados/processados/*.parquet dados/processados/log_limpeza.json
 
 ## Objetivo
 
